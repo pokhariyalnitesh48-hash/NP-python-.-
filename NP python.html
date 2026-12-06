@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>NP Python</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #1e293b;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: #38bdf8;
+}
+
+nav button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+nav button:hover, .main-btn:hover {
+    background: #0284c7;
+}
+
+.page {
+    display: none;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.active {
+    display: block;
+}
+
+.hero {
+    padding: 55px 15px;
+}
+
+.hero h2 {
+    font-size: 38px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #cbd5e1;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.main-btn {
+    background: #2563eb;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 8px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 22px;
+    margin: 15px auto;
+    max-width: 650px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+pre {
+    background: #0b1120;
+    color: #4ade80;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 10px auto;
+    padding: 13px;
+    background: #334155;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.quiz-option:hover {
+    background: #2563eb;
+}
+
+#result {
+    color: #4ade80;
+    margin: 20px;
+}
+
+footer {
+    background: #1e293b;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>?? NP Python</h1>
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('learn')">Learn</button>
+        <button onclick="showPage('quiz')">Quiz</button>
+        <button onclick="showPage('about')">About</button>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+    <div class="hero">
+        <h2>Welcome to NP Python</h2>
+        <p>Learn Python Programming the Easy Way!</p>
+
+        <button class="main-btn"
+        onclick="showPage('learn')">
+        ?? Start Learning
+        </button>
+
+        <button class="main-btn"
+        onclick="showPage('quiz')">
+        ?? Start Quiz
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>?? Why Learn Python?</h3>
+        <p>
+        Python is a beginner-friendly programming language.
+        You can use it to create games, websites,
+        applications and much more!
+        </p>
+    </div>
+</section>
+
+<!-- LEARN PAGE -->
+<section id="learn" class="page">
+    <h2 style="color:#38bdf8">?? Learn Python</h2>
+    <p style="margin:15px">Choose a topic and start learning.</p>
+
+    <div class="card">
+        <h3>1. Introduction to Python</h3>
+        <p>Python is a popular programming language.</p>
+        <pre>print("Hello World")</pre>
+    </div>
+
+    <div class="card">
+        <h3>2. Print Statement</h3>
+        <p>Print is used to display text on the screen.</p>
+        <pre>print("Welcome to NP Python")</pre>
+    </div>
+
+    <div class="card">
+        <h3>3. Variables</h3>
+        <p>Variables store information.</p>
+        <pre>name = "Nitesh"
+age = 15
+print(name)</pre>
+    </div>
+
+    <div class="card">
+        <h3>4. If Else</h3>
+        <p>Used to make decisions in Python.</p>
+        <pre>if 10 > 5:
+    print("Yes")
+else:
+    print("No")</pre>
+    </div>
+
+    <div class="card">
+        <h3>5. Loops</h3>
+        <p>Loops repeat a block of code.</p>
+        <pre>for i in range(5):
+    print(i)</pre>
+    </div>
+
+    <button class="main-btn" onclick="showPage('home')">
+    Back Home
+    </button>
+</section>
+
+<!-- QUIZ PAGE -->
+<section id="quiz" class="page">
+    <h2 style="color:#38bdf8">?? Python Quiz</h2>
+
+    <div class="card" style="text-align:center">
+        <h3 id="question">Question</h3>
+        <div id="options"></div>
+        <p id="result"></p>
+        <button class="main-btn" onclick="nextQuestion()">
+        Next Question
+        </button>
+        <p id="progress"></p>
+    </div>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+    <h2 style="color:#38bdf8">About NP Python</h2>
+
+    <div class="card">
+        <h3>About Us</h3>
+        <p>
+        NP Python is a beginner-friendly Python
+        learning website. Our goal is to make
+        programming easy and interesting for everyone.
+        </p>
+        <br>
+        <p>Created by NP</p>
+        <p>Version 1.0</p>
+    </div>
+
+    <button class="main-btn" onclick="showPage('home')">
+    Back Home
+    </button>
+</section>
+
+<footer>
+    © 2026 NP Python | Learn Coding, Build Your Future
+</footer>
+
+<script>
+
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+}
+
+// QUIZ SYSTEM
+
+const questions = [
+{
+    q: "Which function prints text in Python?",
+    options: ["input()", "print()", "write()"],
+    answer: "print()"
+},
+{
+    q: "Which language are we learning?",
+    options: ["Java", "Python", "C++"],
+    answer: "Python"
+},
+{
+    q: "Which symbol starts a comment?",
+    options: ["#", "//", "$"],
+    answer: "#"
+},
+{
+    q: "Which function takes user input?",
+    options: ["input()", "print()", "show()"],
+    answer: "input()"
+},
+{
+    q: "Which extension is used for Python files?",
+    options: [".html", ".py", ".css"],
+    answer: ".py"
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+
+    document.getElementById("result").innerText = "";
+
+    if (current >= questions.length) {
+        document.getElementById("question").innerText =
+        "Quiz Completed!";
+
+        document.getElementById("options").innerHTML =
+        "<h2>Your Score: " + score + "/" +
+        questions.length + "</h2>";
+
+        document.getElementById("progress").innerText =
+        "Great job!";
+
+        return;
+    }
+
+    let q = questions[current];
+
+    document.getElementById("question").innerText =
+    q.q;
+
+    document.getElementById("progress").innerText =
+    "Question " + (current + 1) + " of " +
+    questions.length;
+
+    document.getElementById("options").innerHTML = "";
+
+    q.options.forEach(option => {
+        let btn = document.createElement("button");
+
+        btn.innerText = option;
+        btn.className = "quiz-option";
+
+        btn.onclick = function() {
+            if (answered) return;
+            answered = true;
+
+            if (option === q.answer) {
+                score++;
+                document.getElementById("result").innerText =
+                "? Correct Answer!";
+            } else {
+                document.getElementById("result").innerText =
+                "? Correct answer: " + q.answer;
+            }
+        };
+
+        document.getElementById("options").appendChild(btn);
+    });
+}
+
+function nextQuestion() {
+    if (current >= questions.length) {
+        current = 0;
+        score = 0;
+        loadQuestion();
+        return;
+    }
+
+    if (!answered) {
+        document.getElementById("result").innerText =
+        "Please select an answer first!";
+        return;
+    }
+
+    current++;
+    loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
